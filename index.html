@@ -50,7 +50,7 @@ a:hover{text-decoration:underline}
 /* ---------- 顶部导航 ---------- */
 nav{position:sticky; top:0; z-index:10; background:color-mix(in srgb,var(--bg) 88%,transparent);
     backdrop-filter:saturate(180%) blur(8px); border-bottom:1px solid var(--line)}
-nav .inner{max-width:1080px; margin:0 auto; padding:12px 32px; display:flex; flex-wrap:wrap;
+nav .inner{max-width:1240px; margin:0 auto; padding:12px 32px; display:flex; flex-wrap:wrap;
            gap:18px; align-items:center}
 nav .brand{font-weight:600; color:var(--fg); margin-right:auto}
 nav a{color:var(--muted); font-size:14.5px}
@@ -60,7 +60,7 @@ nav a.pill{background:#a9c5de; color:#1f2b36; padding:5px 16px; border-radius:99
 nav a.pill:hover{background:#93b5d4; color:#1f2b36}
 
 /* ---------- 两栏布局 ---------- */
-.layout{max-width:1080px; margin:0 auto; padding:52px 32px 72px;
+.layout{max-width:1240px; margin:0 auto; padding:52px 32px 72px;
         display:flex; gap:56px; align-items:flex-start}
 .sidebar{flex:none; width:232px; position:sticky; top:82px}
 .content{flex:1; min-width:0}
@@ -92,7 +92,19 @@ h3{font-size:16px; margin:26px 0 10px; color:var(--muted);
 .news li:last-child{border-bottom:none}
 .news .icon{flex:none; width:38px; text-align:center}
 .news .icon img{width:36px; height:36px; object-fit:contain; display:block; margin:-4px auto 0}
-.news .banner{display:block; width:100%; max-width:560px; height:auto; margin:10px 0 2px}
+.news .text{display:flex; gap:16px; align-items:flex-start}
+.news-body{flex:1; min-width:0}
+.news .banner{flex:none; width:240px; height:auto; margin:3px 0 0;
+              background:#fff; border:1px solid var(--line); border-radius:8px;
+              cursor:zoom-in; transition:border-color .15s}
+.news .banner:hover{border-color:var(--accent)}
+/* Click-to-enlarge overlay for the figures. */
+.lightbox{position:fixed; inset:0; z-index:100; display:flex; align-items:center;
+          justify-content:center; padding:clamp(16px,4vw,48px);
+          background:rgba(26,22,18,.86); cursor:zoom-out; border:0}
+.lightbox img{max-width:100%; max-height:100%; width:auto; height:auto;
+              background:#fff; border-radius:8px; box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}
+.lightbox[hidden]{display:none}
 .news-note{display:block; margin-top:9px}
 .news-links{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:10px}
 .news-btn{display:inline-flex; align-items:center; gap:6px; padding:5px 14px;
@@ -138,7 +150,7 @@ h3{font-size:16px; margin:26px 0 10px; color:var(--muted);
 .misc li{padding:4px 0}
 .misc img{height:1.35em; width:auto; vertical-align:-0.3em; margin:0 2px}
 
-footer{max-width:1080px; margin:0 auto; padding:24px 32px; border-top:1px solid var(--line);
+footer{max-width:1240px; margin:0 auto; padding:24px 32px; border-top:1px solid var(--line);
        color:var(--muted); font-size:14px; text-align:center}
 
 /* ---------- 响应式 ---------- */
@@ -157,6 +169,8 @@ footer{max-width:1080px; margin:0 auto; padding:24px 32px; border-top:1px solid 
   .tl-period{width:76px; font-size:12.5px; white-space:normal; line-height:1.4}
   .tl-body{padding-left:16px; padding-bottom:20px}
   .news li{flex-wrap:wrap; gap:0 10px}
+  .news .text{flex-direction:column; gap:0}
+  .news .banner{width:100%; margin:10px 0 2px; order:2}
   .news .date{width:auto}
   .news .text{flex-basis:100%}
   .svc-row{flex-direction:column; gap:0}
@@ -207,16 +221,16 @@ footer{max-width:1080px; margin:0 auto; padding:24px 32px; border-top:1px solid 
 
     <h1 id="about">Joy (Jingying) Zeng</h1>
     <p class="intro">
-      I am a Senior Applied Scientist at Microsoft, where my work focuses on <strong>post-training</strong> for
+      I am a <strong>Senior Applied Scientist</strong> at <strong>Microsoft</strong>, where my work focuses on <strong>post-training</strong> for
       productivity agents, including defining target model behaviors, developing agentic RL and
       on-policy distillation techniques to post-train models from frontier AI labs, optimizing
       both response quality and agent inference efficiency, and building data flywheels that power
       continuous improvement.
     </p>
     <p class="intro">
-      My research interests include <strong>Large Language Models (LLMs)</strong>,
-      <strong>Natural Language Processing (NLP)</strong>, and <strong>agentic RL</strong>. I am always open to research collaborations across academia and industry.
-      Please feel free to reach out!
+      My research interests include <strong>recursive self-improvement (RSI)</strong>,
+      <strong>agent post-training</strong>, <strong>Large Language Models (LLMs)</strong>. I am always open to
+      research collaborations across academia and industry. Please feel free to reach out!
     </p>
 
     <!-- ========== News ========== -->
@@ -227,20 +241,23 @@ footer{max-width:1080px; margin:0 auto; padding:24px 32px; border-top:1px solid 
           <li>
             <span class="icon"><img src="images/paper.png" alt=""></span>
             <span class="date">2026.10</span>
-            <span class="text">Our new project, <strong>MiniCorp</strong> (Office Simulators for Autonomous Enterprise Agents) has launched!
+            <span class="text">
+              <img class="banner" tabindex="0" role="button" src="images/minicorp.webp" alt="MiniCorp benchmark overview: 110 problems across 15 business domains, a matrix of work goals against interaction forms, and the distribution of acceptance-evidence types">
+              <span class="news-body">Our new project, <strong>MiniCorp</strong> (Office Simulators for Autonomous Enterprise Agents) has launched!
               <span class="news-note"><em>About:</em> MiniCorp is an office simulator where AI agents work together, make decisions,
               and respond to market feedback. It provides an environment for studying AI-run companies and a scalable
               source of longitudinal and counterfactual enterprise data for agent training.</span>
-              <a href="https://agents-minicorp.com/" target="_blank" rel="noopener"><img class="banner" src="images/minicorp.webp" alt="MiniCorp — office simulators for autonomous enterprise agents"></a>
               <span class="news-links">
-                <a class="news-btn" href="https://agents-minicorp.com/" target="_blank" rel="noopener">Explore MiniCorp <span aria-hidden="true">&#8599;</span></a>
                 <a class="news-btn" href="https://arxiv.org/pdf/2610.05912" target="_blank" rel="noopener">Read the paper <span aria-hidden="true">&#8599;</span></a>
+                <a class="news-btn" href="https://agents-minicorp.com/" target="_blank" rel="noopener">Explore MiniCorp <span aria-hidden="true">&#8599;</span></a>
               </span></span>
-          </li>
+            </span>
           <li>
             <span class="icon"><img src="images/paper.png" alt=""></span>
             <span class="date">2026.09</span>
-            <span class="text">New preprint: <a href="https://arxiv.org/pdf/2609.25804" target="_blank" rel="noopener">The Tasteful Agent: Measuring and Improving Taste in Long-Horizon Tasks</a> is out!
+            <span class="text">
+              <img class="banner" tabindex="0" role="button" src="images/tasteful-agent.webp" alt="A decision fork: a training run times out, and the agent must choose between reducing model size to train more steps (final loss 6.56) or keeping model size with fewer steps (final loss 7.66)">
+              <span class="news-body">New preprint: <a href="https://arxiv.org/pdf/2609.25804" target="_blank" rel="noopener">The Tasteful Agent: Measuring and Improving Taste in Long-Horizon Tasks</a> is out!
               <span class="news-note"><em>About:</em> We study the taste of LLM agents: their ability to pick
               the better direction at a decision fork before the outcome is visible. We found the best of 14
               frontier models scores 59.7% (random = 25%), and the <strong>&ldquo;taste&rdquo; is trainable</strong> via distilling
@@ -249,12 +266,14 @@ footer{max-width:1080px; margin:0 auto; padding:24px 32px; border-top:1px solid 
                 <a class="news-btn" href="https://arxiv.org/pdf/2609.25804" target="_blank" rel="noopener">Read the paper <span aria-hidden="true">&#8599;</span></a>
                 <a class="news-btn" href="https://huggingface.co/papers/2609.25804" target="_blank" rel="noopener">Hugging Face <span aria-hidden="true">&#8599;</span></a>
               </span></span>
-          </li>
+            </span>
           <li>
             <span class="icon"><img src="images/accepted.png" alt=""></span>
             <span class="date">2026.08</span>
-            <span class="text">New paper: <a href="https://arxiv.org/abs/2606.05922" target="_blank" rel="noopener">Evolving Agents in the Dark</a> (RHO), improving LLM agents from unlabeled past trajectories via self-preference, is accepted at <strong>EMNLP 2026</strong>.</span>
-          </li>
+            <span class="text">
+              <img class="banner" tabindex="0" role="button" src="images/rho.webp" alt="Retrospective harness optimization: raw deployment trajectories feed coreset selection, group rollout with self-validation and self-consistency, and harness proposals that are compared and scored to produce an improved harness">
+              <span class="news-body">New paper: <a href="https://arxiv.org/abs/2606.05922" target="_blank" rel="noopener">Evolving Agents in the Dark</a> (RHO), improving LLM agents from unlabeled past trajectories via self-preference, is accepted at <strong>EMNLP 2026</strong>.</span>
+            </span>
         </ul>
       </div>
     </section>
@@ -308,8 +327,9 @@ footer{max-width:1080px; margin:0 auto; padding:24px 32px; border-top:1px solid 
         <div class="pub-item">
           <svg class="pub-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2.5L17.5 8H14V4.5zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6zM8 8.6h3.5v1.6H8V8.6z"/></svg>
           <div class="pub-text">
-            <span class="me">Jingying Zeng</span>, Zhenwei Dai, Jinning Li, Changho Shin, Dylan Zhang,
-            Yuxuan Lu, Qi He, Dakuo Wang, Kai-Wei Chang (2026).
+            <span class="me">Jingying Zeng</span>, Zhenwei Dai, Tianyu Zhang, Xiaoyin Chen, Jinjin Tian,
+            Yidan Shi, Jinning Li, Changho Shin, Dylan Zhang, Yuxuan Lu, Junlin Wang, Qi He,
+            Tongshuang Wu, Dakuo Wang, Kai-Wei Chang, Yoshua Bengio (2026).
             <span class="pub-title">MiniCorp: The Last Mile to an AI Agent Corporation</span>.
             <em>NeurIPS 2026 Workshop (Oral)</em>.
             <div class="pub-btns">
@@ -571,5 +591,48 @@ footer{max-width:1080px; margin:0 auto; padding:24px 32px; border-top:1px solid 
   © 2025 Joy Zeng
 </footer>
 
+<script>
+// Click any News figure to see it full size; Esc or a click anywhere closes it.
+(function () {
+  var box, shown;
+  function open(img) {
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'lightbox';
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-modal', 'true');
+      box.setAttribute('aria-label', 'Enlarged figure');
+      box.appendChild(document.createElement('img'));
+      box.addEventListener('click', close);
+      document.body.appendChild(box);
+    }
+    var big = box.firstChild;
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt;
+    box.hidden = false;
+    shown = img;
+    document.body.style.overflow = 'hidden';
+    box.focus();
+  }
+  function close() {
+    if (!box || box.hidden) return;
+    box.hidden = true;
+    document.body.style.overflow = '';
+    if (shown) { shown.focus(); shown = null; }
+  }
+  document.addEventListener('click', function (e) {
+    var img = e.target.closest && e.target.closest('.news .banner');
+    if (img) { e.preventDefault(); open(img); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { close(); return; }
+    // role="button" has to answer the keyboard too.
+    if (e.key === 'Enter' || e.key === ' ') {
+      var img = e.target.closest && e.target.closest('.news .banner');
+      if (img) { e.preventDefault(); open(img); }
+    }
+  });
+})();
+</script>
 </body>
 </html>
